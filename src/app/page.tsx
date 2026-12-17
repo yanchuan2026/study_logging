@@ -1,34 +1,44 @@
 import Image from "next/image";
 import Link from "next/link";
+import { Noto_Serif_SC } from "next/font/google";
 import { Compass, NotebookPen, ScrollText } from "lucide-react";
 import type { LucideIcon } from "lucide-react";
 
-const entrances: Array<{
+const homeSerif = Noto_Serif_SC({
+  subsets: ["latin"],
+  display: "swap",
+});
+
+type Entrance = {
   href: string;
   label: string;
   icon: LucideIcon;
   positionClass: string;
   alignmentClass: string;
-}> = [
+};
+
+const entrances: Entrance[] = [
   {
     href: "/logs",
     label: "笔记记录",
     icon: NotebookPen,
-    positionClass: "z-20 -translate-x-1/2 -rotate-[5deg]",
+    positionClass:
+      "z-20 -translate-x-[39.3%] -rotate-[6deg] scale-[0.96] brightness-[0.76]",
     alignmentClass: "items-start text-left",
   },
   {
     href: "/expand",
     label: "拓展学习",
     icon: Compass,
-    positionClass: "z-30 rotate-0",
+    positionClass: "z-30 rotate-0 scale-[1.04] brightness-100",
     alignmentClass: "items-center text-center",
   },
   {
     href: "/plan",
     label: "学习计划",
     icon: ScrollText,
-    positionClass: "z-10 translate-x-1/2 rotate-[5deg]",
+    positionClass:
+      "z-10 translate-x-[39.3%] rotate-[6deg] scale-[0.96] brightness-[0.76]",
     alignmentClass: "items-end text-right",
   },
 ];
@@ -36,59 +46,82 @@ const entrances: Array<{
 export default function HomePage() {
   return (
     <div className="fixed inset-0 z-[60] isolate overflow-hidden bg-[#061812] text-[#f4ead1]">
-      <div className="absolute inset-0" aria-hidden="true">
+      <h1 className="absolute left-5 top-5 z-40 flex items-stretch drop-shadow-[0_4px_16px_rgba(0,0,0,0.7)] sm:left-8 sm:top-7">
+        <span
+          aria-hidden="true"
+          className="w-[2px] bg-gradient-to-b from-[#f0d184]/80 via-[#9e8b54] to-[#f0d184]/15"
+        />
+        <span
+          className={`${homeSerif.className} border-y border-[#d4b56e]/50 bg-[#081813]/55 px-3 py-2 text-3xl font-semibold tracking-[0.16em] text-[#f7edda] backdrop-blur-md sm:px-4 sm:text-4xl`}
+        >
+          言川
+        </span>
+      </h1>
+
+      <nav
+        aria-label="主页入口"
+        className="home-nav absolute bottom-[clamp(1.5rem,6svh,4rem)] left-[clamp(1.25rem,4vw,4.5rem)] z-30 grid h-[11rem] w-[min(82vw,30rem)] place-items-center sm:h-[12.5rem]"
+      >
+        {entrances.map(
+          ({ href, label, icon: Icon, positionClass, alignmentClass }) => (
+            <Link
+              key={href}
+              href={href}
+              className={`group/card relative col-start-1 row-start-1 flex h-[9.25rem] w-[56%] flex-col justify-between overflow-hidden rounded-[4px] border border-[#c9a75f]/70 bg-[rgba(9,25,22,0.72)] p-3.5 text-left shadow-lg backdrop-blur-md transition duration-200 ease-out hover:z-50 hover:-translate-y-1.5 hover:scale-[1.05] hover:border-[#e5c77b] hover:bg-[rgba(11,30,26,0.82)] hover:shadow-xl focus-visible:z-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#e5c77b] focus-visible:ring-offset-2 focus-visible:ring-offset-[#061812] group-hover/home-cards:[&:not(:hover)]:opacity-55 group-hover/home-cards:[&:not(:hover)]:brightness-[0.68] sm:h-[10.25rem] sm:p-4 ${positionClass} ${alignmentClass}`}
+            >
+              <span
+                aria-hidden="true"
+                className="pointer-events-none absolute inset-x-0 top-0 h-px origin-center scale-x-0 bg-gradient-to-r from-transparent via-[#f0d488] to-transparent transition-transform duration-200 ease-out group-hover/card:scale-x-100"
+              />
+              <span
+                aria-hidden="true"
+                className="pointer-events-none absolute left-2 top-2 size-2.5 border-l border-t border-[#e3c47a]/80"
+              />
+              <span
+                aria-hidden="true"
+                className="pointer-events-none absolute right-2 top-2 size-2.5 border-r border-t border-[#e3c47a]/80"
+              />
+              <span
+                aria-hidden="true"
+                className="pointer-events-none absolute bottom-2 left-2 size-2.5 border-b border-l border-[#e3c47a]/80"
+              />
+              <span
+                aria-hidden="true"
+                className="pointer-events-none absolute bottom-2 right-2 size-2.5 border-b border-r border-[#e3c47a]/80"
+              />
+
+              <span className="relative z-10 grid size-10 place-items-center border border-[#c9a75f]/55 bg-[#061812]/35 text-[#d8ba70] shadow-[inset_0_0_14px_rgba(0,0,0,0.35)] sm:size-11">
+                <Icon className="size-5" strokeWidth={1.6} aria-hidden="true" />
+              </span>
+
+              <span
+                className={`${homeSerif.className} relative z-10 whitespace-nowrap text-base font-semibold tracking-[0.06em] text-[#f7edda] drop-shadow-[0_2px_8px_rgba(0,0,0,0.8)] sm:text-xl`}
+              >
+                {label}
+              </span>
+            </Link>
+          ),
+        )}
+      </nav>
+
+      <div className="home-scene absolute inset-0 z-0">
         <Image
-          src="/images/yanchuan-fantasy.webp"
-          alt=""
+          src="/images/sky-castle-wide-clean.png"
+          alt="云海之上，飞龙掠过悬崖城堡，两位冒险者站在花坡前"
           fill
           priority
           sizes="100vw"
-          className="scale-110 object-cover blur-[24px]"
+          className="hidden object-cover lg:block"
         />
-        <div className="absolute inset-0 bg-[#071d16]/70" />
-        <div className="absolute inset-0 bg-gradient-to-r from-[#03100c]/25 via-transparent to-[#03100c]/25" />
-      </div>
-
-      <h1 className="absolute left-5 top-5 z-40 font-display text-3xl font-semibold tracking-[0.18em] text-[#f4ead1] drop-shadow-[0_2px_12px_rgba(0,0,0,0.75)] sm:left-8 sm:top-7 sm:text-4xl">
-        言川
-      </h1>
-
-      <section
-        aria-label="异世界场景"
-        className="absolute inset-x-0 top-1/2 z-10 h-[90svh] -translate-y-1/2"
-      >
         <Image
           src="/images/yanchuan-fantasy.webp"
           alt="云海之上，飞龙掠过悬崖城堡，两位冒险者站在花坡前"
           fill
           priority
           sizes="100vw"
-          className="object-contain"
+          className="object-cover object-[center_38%] lg:hidden"
         />
-        <div className="absolute inset-0 bg-[#071915]/[0.06]" />
-      </section>
-
-      <nav
-        aria-label="主页入口"
-        className="absolute bottom-[clamp(1rem,3.5svh,2.5rem)] left-1/2 z-30 grid h-[8.5rem] w-[min(88vw,48.8svh,28.8rem)] -translate-x-1/2 place-items-center sm:h-[9.25rem]"
-      >
-        {entrances.map(
-          ({ href, label, icon: Icon, positionClass, alignmentClass }) => (
-          <Link
-            key={href}
-            href={href}
-            className={`col-start-1 row-start-1 flex h-[7.25rem] w-[50%] flex-col justify-between overflow-hidden rounded-sm border border-[#c9a75f]/75 bg-[rgba(8,27,24,0.68)] p-2.5 shadow-md backdrop-blur-md transition duration-200 ease-out hover:z-50 hover:-translate-y-1.5 hover:scale-105 hover:border-[#e4c77c] hover:bg-[rgba(9,30,26,0.76)] hover:shadow-xl focus-visible:z-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#e4c77c] focus-visible:ring-offset-2 focus-visible:ring-offset-[#061812] sm:h-[7.75rem] sm:p-3.5 ${positionClass} ${alignmentClass}`}
-          >
-            <span className="grid size-8 place-items-center border border-[#c9a75f]/55 bg-[#061812]/30 text-[#d8ba70] sm:size-9">
-              <Icon className="size-[18px]" strokeWidth={1.6} aria-hidden="true" />
-            </span>
-            <span className="whitespace-nowrap font-display text-[15px] font-semibold tracking-[0.04em] text-[#f7edda] sm:text-lg">
-              {label}
-            </span>
-          </Link>
-          ),
-        )}
-      </nav>
+      </div>
     </div>
   );
 }

@@ -289,6 +289,16 @@ textarea {
   -webkit-line-clamp: 3;
 }
 
+.home-scene {
+  transition: transform 700ms ease-out;
+}
+
+@media (hover: hover) {
+  .home-nav:has(a:hover) ~ .home-scene {
+    transform: translateX(-10px) scale(1.015);
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   *,
   *::before,
@@ -297,5 +307,9 @@ textarea {
     animation-duration: 0.01ms !important;
     animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
+  }
+
+  .home-nav:has(a:hover) ~ .home-scene {
+    transform: none;
   }
 }
