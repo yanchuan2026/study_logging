@@ -3,12 +3,10 @@ import { expect, test } from "@playwright/test";
 test("first-run home and navigation are usable", async ({ page }) => {
   await page.goto("/");
   await expect(page.getByRole("heading", { level: 1 })).toContainText(
-    "笔记工作台",
+    "言川",
   );
-  await expect(page.getByText("学迹", { exact: true }).first()).toBeVisible();
 
-  await page.getByRole("link", { name: "学习空间" }).first().click();
-  await expect(page).toHaveURL(/\/tasks/);
+  await page.goto("/tasks");
   await expect(
     page.getByRole("heading", { name: "学习空间", exact: true }),
   ).toBeVisible();
@@ -43,7 +41,7 @@ test("notebook tree, rich note and archive flow persists", async ({ page }) => {
   await expect(page.getByText(noteContent, { exact: true })).toBeVisible();
   await expect(page.getByText("确认内容无误后，再交给 AI")).toBeVisible();
 
-  await page.getByRole("link", { name: "全部笔记" }).first().click();
+  await page.goto("/history");
   await expect(page.getByText(noteTitle).first()).toBeVisible();
 });
 
